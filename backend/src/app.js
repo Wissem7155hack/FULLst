@@ -8,6 +8,17 @@ import userRoutes from "./routes/user.routes.js";
 
 const app = express();
 
+// Journal simple de chaque requête (visible dans le terminal / cmd)
+app.use((req, res, next) => {
+  const start = Date.now();
+  res.on("finish", () => {
+    console.log(
+      `[${new Date().toLocaleTimeString()}] ${req.method} ${req.originalUrl} -> ${res.statusCode} (${Date.now() - start} ms)`
+    );
+  });
+  next();
+});
+
 // Middlewares globaux de sécurité et parsing JSON
 app.use(helmet());
 app.use(cors());

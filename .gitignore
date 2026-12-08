@@ -1,0 +1,16 @@
+# Local runtime data (MongoDB files + logs) must never be committed
+.data/
+
+# Dependencies
+node_modules/
+
+# Env secrets
+.env
+.env.local
+
+# Build output
+dist/
+
+# OS / editor
+.DS_Store
+Thumbs.db

@@ -1,30 +1,14 @@
 {
   "info": {
-    "name": "Ma Liste - API",
-    "description": "Collection Postman pour tester le backend de Ma Liste. Lancez d'abord un Signup puis un Login : le token est enregistre automatiquement.",
+    "name": "Team Task Manager - API",
+    "description": "Collection Postman pour tester le backend Team Task Manager. Lancez d'abord 'Login admin' (le token est enregistre automatiquement dans {{tokenAdmin}}), puis 'Login user' ({{tokenUser}}), puis les requetes Tasks. Le CREATE enregistre {{taskId}}.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
-    {
-      "key": "baseUrl",
-      "value": "http://localhost:5000/api"
-    },
-    {
-      "key": "tokenUser",
-      "value": ""
-    },
-    {
-      "key": "tokenModerator",
-      "value": ""
-    },
-    {
-      "key": "tokenAdmin",
-      "value": ""
-    },
-    {
-      "key": "itemId",
-      "value": ""
-    }
+    { "key": "baseUrl", "value": "http://localhost:5000/api" },
+    { "key": "tokenAdmin", "value": "" },
+    { "key": "tokenUser", "value": "" },
+    { "key": "taskId", "value": "" }
   ],
   "item": [
     {
@@ -32,232 +16,160 @@
       "item": [
         {
           "name": "1. Signup user",
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "const json = pm.response.json();",
-                  "if (json.token) { pm.collectionVariables.set('tokenUser', json.token); }"
-                ]
-              }
-            }
-          ],
           "request": {
             "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/auth/signup", "host": ["{{baseUrl}}"], "path": ["auth", "signup"] },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"nom\": \"Alice\",\n  \"email\": \"alice@example.com\",\n  \"password\": \"motdepasse123\",\n  \"role\": \"user\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
-            "url": "{{baseUrl}}/auth/signup"
+              "raw": "{\n  \"nom\": \"Alice User\",\n  \"email\": \"alice@example.com\",\n  \"password\": \"motdepasse123\",\n  \"role\": \"user\"\n}"
+            }
           }
         },
         {
           "name": "2. Signup moderator",
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "const json = pm.response.json();",
-                  "if (json.token) { pm.collectionVariables.set('tokenModerator', json.token); }"
-                ]
-              }
-            }
-          ],
           "request": {
             "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/auth/signup", "host": ["{{baseUrl}}"], "path": ["auth", "signup"] },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"nom\": \"Mona\",\n  \"email\": \"mona@example.com\",\n  \"password\": \"motdepasse123\",\n  \"role\": \"moderator\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
-            "url": "{{baseUrl}}/auth/signup"
+              "raw": "{\n  \"nom\": \"Mona Moderator\",\n  \"email\": \"mona@example.com\",\n  \"password\": \"motdepasse123\",\n  \"role\": \"moderator\"\n}"
+            }
           }
         },
         {
           "name": "3. Signup admin",
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "const json = pm.response.json();",
-                  "if (json.token) { pm.collectionVariables.set('tokenAdmin', json.token); }"
-                ]
-              }
-            }
-          ],
           "request": {
             "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/auth/signup", "host": ["{{baseUrl}}"], "path": ["auth", "signup"] },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"nom\": \"Adam\",\n  \"email\": \"adam@example.com\",\n  \"password\": \"motdepasse123\",\n  \"role\": \"admin\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
-            "url": "{{baseUrl}}/auth/signup"
+              "raw": "{\n  \"nom\": \"Adam Admin\",\n  \"email\": \"adam@example.com\",\n  \"password\": \"motdepasse123\",\n  \"role\": \"admin\"\n}"
+            }
           }
         },
         {
-          "name": "4. Login user",
+          "name": "4. Login admin (sauve tokenAdmin)",
           "event": [
             {
               "listen": "test",
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "const json = pm.response.json();",
-                  "if (json.token) { pm.collectionVariables.set('tokenUser', json.token); }"
+                  "var j = pm.response.json();",
+                  "if (j.token) { pm.collectionVariables.set('tokenAdmin', j.token); }",
+                  "pm.test('200 + token', function () { pm.response.to.have.status(200); pm.expect(j.token).to.be.a('string'); });"
                 ]
               }
             }
           ],
           "request": {
             "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/auth/login", "host": ["{{baseUrl}}"], "path": ["auth", "login"] },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"email\": \"alice@example.com\",\n  \"password\": \"motdepasse123\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
-            "url": "{{baseUrl}}/auth/login"
+              "raw": "{\n  \"email\": \"admin@test.com\",\n  \"password\": \"secret123\"\n}"
+            }
           }
         },
         {
-          "name": "5. Login admin",
+          "name": "5. Login user (sauve tokenUser)",
           "event": [
             {
               "listen": "test",
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "const json = pm.response.json();",
-                  "if (json.token) { pm.collectionVariables.set('tokenAdmin', json.token); }"
+                  "var j = pm.response.json();",
+                  "if (j.token) { pm.collectionVariables.set('tokenUser', j.token); }",
+                  "pm.test('200 + token', function () { pm.response.to.have.status(200); pm.expect(j.token).to.be.a('string'); });"
                 ]
               }
             }
           ],
           "request": {
             "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/auth/login", "host": ["{{baseUrl}}"], "path": ["auth", "login"] },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"email\": \"adam@example.com\",\n  \"password\": \"motdepasse123\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
-            "url": "{{baseUrl}}/auth/login"
+              "raw": "{\n  \"email\": \"alice@example.com\",\n  \"password\": \"motdepasse123\"\n}"
+            }
           }
         },
         {
           "name": "6. Login mauvais mot de passe (401 attendu)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('401 attendu', function () { pm.response.to.have.status(401); });"]
+              }
+            }
+          ],
           "request": {
             "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/auth/login", "host": ["{{baseUrl}}"], "path": ["auth", "login"] },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"email\": \"alice@example.com\",\n  \"password\": \"mauvais\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
-            "url": "{{baseUrl}}/auth/login"
+              "raw": "{\n  \"email\": \"admin@test.com\",\n  \"password\": \"mauvais\"\n}"
+            }
           }
         }
       ]
     },
     {
-      "name": "Items",
+      "name": "Tasks",
       "item": [
         {
-          "name": "7. Liste des articles (token user)",
-          "request": {
-            "method": "GET",
-            "header": [
-              {
-                "key": "Authorization",
-                "value": "Bearer {{tokenUser}}"
+          "name": "7. GET /tasks (token user - ses taches)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('200', function () { pm.response.to.have.status(200); });"]
               }
-            ],
-            "url": "{{baseUrl}}/items"
-          }
-        },
-        {
-          "name": "8. Liste des articles sans token (401 attendu)",
+            }
+          ],
           "request": {
             "method": "GET",
-            "header": [],
-            "url": "{{baseUrl}}/items"
+            "header": [{ "key": "Authorization", "value": "Bearer {{tokenUser}}" }],
+            "url": { "raw": "{{baseUrl}}/tasks", "host": ["{{baseUrl}}"], "path": ["tasks"] }
           }
         },
         {
-          "name": "9. Creer un article",
+          "name": "8. GET /tasks sans token (401 attendu)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('401 attendu', function () { pm.response.to.have.status(401); });"]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/tasks", "host": ["{{baseUrl}}"], "path": ["tasks"] }
+          }
+        },
+        {
+          "name": "9. POST /tasks (create - sauve taskId)",
           "event": [
             {
               "listen": "test",
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "const json = pm.response.json();",
-                  "if (json.item && json.item._id) { pm.collectionVariables.set('itemId', json.item._id); }"
+                  "var j = pm.response.json();",
+                  "if (j._id) { pm.collectionVariables.set('taskId', j._id); }",
+                  "pm.test('201', function () { pm.response.to.have.status(201); });"
                 ]
               }
             }
@@ -265,142 +177,111 @@
           "request": {
             "method": "POST",
             "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              },
-              {
-                "key": "Authorization",
-                "value": "Bearer {{tokenUser}}"
-              }
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{tokenUser}}" }
             ],
+            "url": { "raw": "{{baseUrl}}/tasks", "host": ["{{baseUrl}}"], "path": ["tasks"] },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"name\": \"Lait\",\n  \"category\": \"Alimentaire\",\n  \"quantity\": 2\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
-            "url": "{{baseUrl}}/items"
+              "raw": "{\n  \"titre\": \"Preparer la demo\",\n  \"description\": \"Diapos + script\",\n  \"statut\": \"À faire\"\n}"
+            }
           }
         },
         {
-          "name": "10. Creer un article invalide (400 attendu)",
+          "name": "10. POST /tasks sans titre (400 attendu)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('400 attendu', function () { pm.response.to.have.status(400); });"]
+              }
+            }
+          ],
           "request": {
             "method": "POST",
             "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              },
-              {
-                "key": "Authorization",
-                "value": "Bearer {{tokenUser}}"
-              }
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{tokenUser}}" }
             ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"name\": \"\",\n  \"quantity\": 0\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
-            "url": "{{baseUrl}}/items"
+            "url": { "raw": "{{baseUrl}}/tasks", "host": ["{{baseUrl}}"], "path": ["tasks"] },
+            "body": { "mode": "raw", "raw": "{\n  \"description\": \"sans titre\"\n}" }
           }
         },
         {
-          "name": "11. Lire un article",
-          "request": {
-            "method": "GET",
-            "header": [
-              {
-                "key": "Authorization",
-                "value": "Bearer {{tokenUser}}"
+          "name": "11. PUT /tasks/{{taskId}} (change statut)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('200', function () { pm.response.to.have.status(200); });"]
               }
-            ],
-            "url": "{{baseUrl}}/items/{{itemId}}"
-          }
-        },
-        {
-          "name": "12. Cocher un article (isBought)",
+            }
+          ],
           "request": {
             "method": "PUT",
             "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              },
-              {
-                "key": "Authorization",
-                "value": "Bearer {{tokenUser}}"
-              }
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{tokenUser}}" }
             ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"isBought\": true\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
-            "url": "{{baseUrl}}/items/{{itemId}}"
+            "url": { "raw": "{{baseUrl}}/tasks/{{taskId}}", "host": ["{{baseUrl}}"], "path": ["tasks", "{{taskId}}"] },
+            "body": { "mode": "raw", "raw": "{\n  \"statut\": \"En cours\"\n}" }
           }
         },
         {
-          "name": "13. Identifiant mal forme (400 attendu)",
+          "name": "12. PUT /tasks/123 (id invalide - 400 attendu)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('400 attendu', function () { pm.response.to.have.status(400); });"]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{tokenUser}}" }
+            ],
+            "url": { "raw": "{{baseUrl}}/tasks/123", "host": ["{{baseUrl}}"], "path": ["tasks", "123"] },
+            "body": { "mode": "raw", "raw": "{\n  \"statut\": \"En cours\"\n}" }
+          }
+        },
+        {
+          "name": "13. GET /tasks (token admin - toutes)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('200', function () { pm.response.to.have.status(200); });"]
+              }
+            }
+          ],
           "request": {
             "method": "GET",
-            "header": [
-              {
-                "key": "Authorization",
-                "value": "Bearer {{tokenUser}}"
-              }
-            ],
-            "url": "{{baseUrl}}/items/123"
+            "header": [{ "key": "Authorization", "value": "Bearer {{tokenAdmin}}" }],
+            "url": { "raw": "{{baseUrl}}/tasks", "host": ["{{baseUrl}}"], "path": ["tasks"] }
           }
         },
         {
-          "name": "14. Supprimer les articles achetes",
+          "name": "14. DELETE /tasks/{{taskId}}",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('200', function () { pm.response.to.have.status(200); });"]
+              }
+            }
+          ],
           "request": {
             "method": "DELETE",
-            "header": [
-              {
-                "key": "Authorization",
-                "value": "Bearer {{tokenUser}}"
-              }
-            ],
-            "url": "{{baseUrl}}/items/bought"
-          }
-        },
-        {
-          "name": "15. Supprimer un article",
-          "request": {
-            "method": "DELETE",
-            "header": [
-              {
-                "key": "Authorization",
-                "value": "Bearer {{tokenUser}}"
-              }
-            ],
-            "url": "{{baseUrl}}/items/{{itemId}}"
-          }
-        },
-        {
-          "name": "16. Liste avec le token admin (voit tout)",
-          "request": {
-            "method": "GET",
-            "header": [
-              {
-                "key": "Authorization",
-                "value": "Bearer {{tokenAdmin}}"
-              }
-            ],
-            "url": "{{baseUrl}}/items"
+            "header": [{ "key": "Authorization", "value": "Bearer {{tokenUser}}" }],
+            "url": { "raw": "{{baseUrl}}/tasks/{{taskId}}", "host": ["{{baseUrl}}"], "path": ["tasks", "{{taskId}}"] }
           }
         }
       ]
@@ -409,29 +290,37 @@
       "name": "Users",
       "item": [
         {
-          "name": "17. Utilisateurs avec token user (403 attendu)",
+          "name": "15. GET /users (token user - 403 attendu)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('403 attendu', function () { pm.response.to.have.status(403); });"]
+              }
+            }
+          ],
           "request": {
             "method": "GET",
-            "header": [
-              {
-                "key": "Authorization",
-                "value": "Bearer {{tokenUser}}"
-              }
-            ],
-            "url": "{{baseUrl}}/users"
+            "header": [{ "key": "Authorization", "value": "Bearer {{tokenUser}}" }],
+            "url": { "raw": "{{baseUrl}}/users", "host": ["{{baseUrl}}"], "path": ["users"] }
           }
         },
         {
-          "name": "18. Utilisateurs avec token admin",
+          "name": "16. GET /users (token admin - 200 attendu)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('200', function () { pm.response.to.have.status(200); });"]
+              }
+            }
+          ],
           "request": {
             "method": "GET",
-            "header": [
-              {
-                "key": "Authorization",
-                "value": "Bearer {{tokenAdmin}}"
-              }
-            ],
-            "url": "{{baseUrl}}/users"
+            "header": [{ "key": "Authorization", "value": "Bearer {{tokenAdmin}}" }],
+            "url": { "raw": "{{baseUrl}}/users", "host": ["{{baseUrl}}"], "path": ["users"] }
           }
         }
       ]
