@@ -2,6 +2,8 @@
 
 > **Nouveau :** guide complet et copy-paste (démarrage, Postman, CRUD, dépannage)
 > dans [`GUIDE_ABSOLU.md`](./GUIDE_ABSOLU.md).
+> Exemples Postman réels (requêtes/réponses + tests) dans
+> [`POSTMAN_TESTING.md`](./POSTMAN_TESTING.md).
 
 > This machine has a local `mongod.exe` (no Docker, no Compass, no mongosh).
 > Use the commands below. Role/permission details: see `ROLES.md`.

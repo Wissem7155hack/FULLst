@@ -126,6 +126,9 @@ Rôles (détail complet dans `ROLES.md`) :
 
 ## 5. Postman — mode d'emploi
 
+> Guide détaillé avec de **vrais exemples requête/réponse** et l'écriture des
+> tests automatiques : [`POSTMAN_TESTING.md`](./POSTMAN_TESTING.md).
+
 1. Ouvrir **Postman** → **Import** → choisir
    `C:\Users\ASUS\Desktop\3rd year\Full\Projet\postman_collection.json`.
 2. La collection s'appelle **Team Task Manager - API**.
