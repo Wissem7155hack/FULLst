@@ -164,3 +164,12 @@ Stop the backend, delete the data folder, restart MongoDB:
 ```powershell
 Remove-Item -Recurse -Force "C:\Users\ASUS\Desktop\3rd year\Full\Projet\.data\mongo\*"
 ```
+
+
+Database
+
+"C:\Users\ASUS\Downloads\mongodb-windows-x86_64-9.0.8\mongodb-win32-x86_64-windows-9.0.8\bin\mongod.exe" --dbpath "C:\Users\ASUS\Desktop\3rd year\Full\Projet\.data\mongo" --port 27017 --bind_ip 127.0.0.1
+
+
+backend ;npm run smoke
+ front
